@@ -2,11 +2,11 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./shared";
 import { BrowserRouter } from "react-router";
-import { worker } from "./mocks/browser";
+import { server } from "./mocks/server";
 import "./index.css";
 import "./main.scss";
 
-worker.start();
+server.listen();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

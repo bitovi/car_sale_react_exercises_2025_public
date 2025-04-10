@@ -8,6 +8,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      "msw/native": path.resolve(
+        __dirname,
+        "./node_modules/msw/lib/native/index.mjs"
+      ),
     },
   },
 });

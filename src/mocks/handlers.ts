@@ -7,6 +7,13 @@ const BASE_URL = "http://autofinder.com/api/cars";
 
 const existingSubmissionEmails: string[] = [];
 
+const reportResult = (endpoint: string, request: any, response: any) => {
+  console.log("API Request to: ", endpoint);
+  console.log("request", request);
+  console.log("response", response);
+  console.log("____________________________________________");
+};
+
 const getByYear = (year: number) => {
   return data.reduce((acc: string[], curr: Data) => {
     if (curr.year === year) {
@@ -33,13 +40,24 @@ const getByYearAndMake = (year: number, make: string) => {
 
 export const handlers = [
   http.get(`${BASE_URL}/years`, () => {
-    return HttpResponse.json({ data: years, error: null });
+    reportResult(
+      `${BASE_URL}/years`,
+      {},
+      { data: years, error: null, status: 200 }
+    );
+    return HttpResponse.json({ data: years, error: null }, { status: 200 });
   }),
   http.get(`${BASE_URL}/makes`, ({ request }) => {
     const url = new URL(request.url);
     const year = url.searchParams.get("year");
 
     if (!year) {
+      reportResult(
+        `${BASE_URL}/makes`,
+        { url, year },
+        { data: null, error: "No year provided", status: 400 }
+      );
+
       return new HttpResponse(
         JSON.stringify({ data: null, error: "No year provided" }),
         { status: 400 }
@@ -55,6 +73,11 @@ export const handlers = [
     const make = url.searchParams.get("make");
 
     if (!year || !make) {
+      reportResult(
+        `${BASE_URL}/makes`,
+        { url, year, make },
+        { data: null, error: "Missing input(s)", status: 400 }
+      );
       return new HttpResponse(
         JSON.stringify({ data: null, error: "Missing input(s)" }),
         { status: 400 }
@@ -66,9 +89,17 @@ export const handlers = [
   }),
   http.post(`${BASE_URL}/information`, async ({ request }) => {
     const infoSubmission = (await request.json()) as Record<string, string>;
+
     await delay();
 
     if (!infoSubmission.email) {
+      reportResult(`${BASE_URL}/information`, infoSubmission, {
+        success: false,
+        error: "No user email provided",
+        data: infoSubmission,
+        status: 400,
+      });
+
       return new HttpResponse(
         JSON.stringify({
           success: false,
@@ -79,6 +110,13 @@ export const handlers = [
       );
     }
     if (existingSubmissionEmails.includes(infoSubmission.email)) {
+      reportResult(`${BASE_URL}/information`, infoSubmission, {
+        success: false,
+        data: infoSubmission,
+        error: "Form already submitted for user",
+        status: 400,
+      });
+
       return new HttpResponse(
         JSON.stringify({
           success: false,
@@ -90,6 +128,12 @@ export const handlers = [
     }
 
     existingSubmissionEmails.push(infoSubmission.email);
+    reportResult(`${BASE_URL}/information`, infoSubmission, {
+      data: infoSubmission,
+      success: true,
+      error: null,
+      status: 200,
+    });
     return new HttpResponse(
       JSON.stringify({
         data: infoSubmission,
