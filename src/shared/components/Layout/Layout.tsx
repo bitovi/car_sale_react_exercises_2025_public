@@ -6,7 +6,7 @@ export function Layout() {
   return (
     <>
       <NavigationBar />
-      <div className="flex-col place-self-center pt-25 text-center">
+      <div className="flex-col place-self-center pt-11 text-center">
         <Outlet />
       </div>
       <Footer />

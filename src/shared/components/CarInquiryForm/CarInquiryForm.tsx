@@ -33,9 +33,6 @@ export function CarInquiryForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const [nameError, setNameError] = useState("");
-  const [emailError, setEmailError] = useState("");
-
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData({
@@ -49,18 +46,6 @@ export function CarInquiryForm() {
       e.preventDefault();
       setIsLoading(true);
       setIsError(false);
-      setNameError("");
-      setEmailError("");
-
-      if (!data.email) {
-        setIsError(true);
-        setEmailError("Please provide email address");
-      }
-
-      if (!data.name) {
-        setIsError(true);
-        setNameError("Please provide full name");
-      }
 
       if (!data.email || !data.name) {
         setIsLoading(false);
@@ -102,6 +87,7 @@ export function CarInquiryForm() {
                 email: "",
               });
             }}
+            className="bg-black p-1 w-full mt-4 text-white"
           >
             Submit Another Inquiry
           </button>
@@ -121,12 +107,9 @@ export function CarInquiryForm() {
                   id="name"
                   name="name"
                   value={formData.name}
-                  className="px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
                   onChange={handleChange}
                 />
-                {nameError && (
-                  <p className="text-red-600 text-left">{nameError}</p>
-                )}
               </div>
             </div>
 
@@ -138,18 +121,15 @@ export function CarInquiryForm() {
                 <input
                   id="email"
                   name="email"
-                  className="px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                  className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
                   value={formData.email}
                   onChange={handleChange}
                 />
-                {emailError && (
-                  <p className="text-red-600 text-left">{emailError}</p>
-                )}
               </div>
             </div>
           </div>
 
-          <button type="submit" className="w-full mt-4">
+          <button type="submit" className="bg-black p-1 w-full mt-4 text-white">
             Submit Inquiry
           </button>
         </form>
