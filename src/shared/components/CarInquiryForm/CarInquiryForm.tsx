@@ -1,7 +1,5 @@
 "use client";
 
-import type React from "react";
-
 import { useCallback, useState } from "react";
 
 const BASE_URL = "http://autofinder.com/api/cars";
