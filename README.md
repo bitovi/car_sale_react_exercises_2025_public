@@ -11,7 +11,7 @@
   ```ts
   {
     // { data: ["2012", "2013"]}
-    data: STRING![] | null;
+    data: STRING![];
     error: STRING;
   }
   ```
@@ -61,9 +61,9 @@
   {
     name: STRING!;
     email: STRING!; // Unique emails only
-    year: STRING!;
-    make: STRING!;
-    model: STRING!;
+    year: STRING;
+    make: STRING;
+    model: STRING;
   }
   ```
 

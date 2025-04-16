@@ -45,11 +45,6 @@ export function CarInquiryForm() {
       setIsLoading(true);
       setIsError(false);
 
-      if (!data.email || !data.name) {
-        setIsLoading(false);
-        return;
-      }
-
       const result = await submitInfoForm(data);
 
       if (result.success) {
@@ -100,30 +95,26 @@ export function CarInquiryForm() {
               <label className="text-black" htmlFor="name">
                 Full Name
               </label>
-              <div className="flex-col">
-                <input
-                  id="name"
-                  name="name"
-                  value={formData.name}
-                  className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
-                  onChange={handleChange}
-                />
-              </div>
+              <input
+                id="name"
+                name="name"
+                value={formData.name}
+                className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                onChange={handleChange}
+              />
             </div>
 
             <div className="flex justify-between">
               <label className="text-black" htmlFor="email">
                 Email Address
               </label>
-              <div className="flex-col">
-                <input
-                  id="email"
-                  name="email"
-                  className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
-                  value={formData.email}
-                  onChange={handleChange}
-                />
-              </div>
+              <input
+                id="email"
+                name="email"
+                className="bg-transparent px-4 border border-gray-300 rounded-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-black"
+                value={formData.email}
+                onChange={handleChange}
+              />
             </div>
           </div>
 
